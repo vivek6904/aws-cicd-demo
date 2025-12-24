@@ -1,0 +1,11 @@
+version: 0.2
+
+phases:
+  build:
+    commands:
+      - echo "Build started"
+  post_build:
+    commands:
+      - echo "Deploying to EC2"
+      - ssh ec2-user@44.211.32.129 "sudo rm -rf /usr/share/nginx/html/*"
+      - scp index.html ec2-user@44.211.32.129:/usr/share/nginx/html/
